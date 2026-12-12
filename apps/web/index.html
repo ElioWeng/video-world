@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video World</title>
+<meta name="description" content="Video World — 全球视频发现与播放">
+<link rel="icon" href="assets/icons/icon-play.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="topbar glass">
+  <a class="brand" href="#/home">
+    <img src="assets/icons/icon-play.svg" alt="" width="34" height="34">
+    <span>VIDEO&nbsp;WORLD</span>
+  </a>
+  <form id="topSearch" class="top-search" role="search">
+    <img src="assets/icons/icon-search.svg" alt="" width="22" height="22">
+    <input id="topSearchInput" type="search" placeholder="搜索视频…" autocomplete="off" aria-label="搜索视频">
+  </form>
+  <a class="top-action" href="#/profile" aria-label="个人中心">
+    <img src="assets/icons/icon-profile.svg" alt="" width="30" height="30">
+  </a>
+</header>
+
+<main id="app" class="app" tabindex="-1"></main>
+
+<nav class="tabbar glass" aria-label="主导航">
+  <a href="#/home" data-route="home"><img src="assets/icons/icon-home.svg" alt=""><span>首页</span></a>
+  <a href="#/search" data-route="search"><img src="assets/icons/icon-search.svg" alt=""><span>搜索</span></a>
+  <a href="#/category" data-route="category"><img src="assets/icons/icon-category.svg" alt=""><span>分类</span></a>
+  <a href="#/playlist" data-route="playlist"><img src="assets/icons/icon-playlist.svg" alt=""><span>播放列表</span></a>
+  <a href="#/profile" data-route="profile"><img src="assets/icons/icon-profile.svg" alt=""><span>我的</span></a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

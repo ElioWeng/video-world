@@ -1,0 +1,12 @@
+# Example only — not deployed. Creating Cloudflare resources needs Ma approval.
+name = "video-world-api"
+main = "workers/api/src/index.js"
+compatibility_date = "2026-12-12"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "video-world"
+database_id = "<created after approval>"
+
+# Secrets (set via wrangler secret put, never commit values):
+#   PASSWORD_PEPPER
