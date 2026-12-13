@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video World</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#02040F;min-height:100dvh}
+  body{font-family:-apple-system,"PingFang SC",sans-serif;color:#fff}
+  .stage{position:relative;max-width:560px;margin:0 auto}
+  .view{display:none;position:relative}
+  .view.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:.25}to{opacity:1}}
+  .view img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+  .hot{position:absolute;background:transparent;border:none;cursor:pointer;border-radius:16px}
+  .hot:active{background:rgba(125,211,252,.18)}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);z-index:9;
+    background:rgba(2,6,23,.9);border:1px solid rgba(125,211,252,.55);color:#E0F2FE;
+    padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;
+    max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Video World — pages exactly as Ma's design images, hotspots navigate. */
+const VIEWS = {
+  home: { img: "pages/home.jpg", hot: [
+    [70,0,13,10,"discover"], [83,0,11,10,"profile"], [92,0,8,10,"profile"],
+    [2,42,15,13,"home"], [18,42,15,13,"discover"], [34,42,15,13,"category"],
+    [50,42,16,13,"discover"], [66,42,15,13,"discover"], [82,42,16,13,"discover"],
+    [78,60,22,7,"category"],
+    [3,67,30,15,"player"], [35,67,30,15,"player"], [67,67,31,15,"player"],
+    [64,86,18,12,"toast:暂停 / 播放"], [82,86,18,12,"player"],
+  ]},
+  discover: { img: "pages/discover.jpg", hot: [
+    [4,3,92,9,"toast:搜索视频"],
+    [4,15,92,30,"player"], [4,47,45,24,"player"], [51,47,45,24,"player"],
+    [2,76,24,22,"category"], [26,76,24,22,"category"],
+    [50,76,24,22,"category"], [74,76,24,22,"category"],
+  ]},
+  player: { img: "pages/player.jpg", hot: [
+    [2,2,16,10,"home"], [74,2,12,10,"toast:画中画"], [87,2,12,10,"toast:更多"],
+    [38,82,24,16,"toast:暂停 / 播放"], [18,82,18,16,"toast:上一条"],
+    [64,82,18,16,"toast:下一条"], [84,82,15,16,"toast:全屏"],
+  ]},
+  profile: { img: "pages/profile.jpg", hot: [
+    [2,30,96,13,"discover"], [2,44,96,13,"discover"], [2,58,96,13,"discover"],
+    [2,72,96,13,"settings"], [2,86,96,13,"toast:关于我们 · Video World"],
+  ]},
+  settings: { img: "pages/settings.jpg", hot: [
+    [2,2,18,10,"profile"],
+    [4,18,22,24,"toast:背景已切换"], [27,18,22,24,"toast:背景已切换"],
+    [50,18,22,24,"toast:背景已切换"], [73,18,22,24,"toast:背景已切换"],
+    [72,50,26,12,"toast:界面效果开关"],
+  ]},
+  category: { img: "pages/category.jpg", hot: [
+    [2,2,96,23,"discover"], [2,26,96,23,"discover"],
+    [2,50,96,23,"discover"], [2,74,96,24,"discover"],
+  ]},
+};
+const stage = document.getElementById("stage");
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove("show"), 2200);
+}
+for (const [name, view] of Object.entries(VIEWS)) {
+  const div = document.createElement("div");
+  div.className = "view"; div.id = "view-" + name;
+  const img = document.createElement("img");
+  img.src = view.img; img.alt = "Video World " + name;
+  div.appendChild(img);
+  for (const [x,y,w,h,target] of view.hot) {
+    const b = document.createElement("button");
+    b.className = "hot";
+    b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+    b.setAttribute("aria-label", target);
+    b.addEventListener("click", () => {
+      if (target.startsWith("toast:")) showToast(target.slice(6));
+      else location.hash = "#/" + target;
+    });
+    div.appendChild(b);
+  }
+  stage.appendChild(div);
+}
+function render(){
+  const name = (location.hash.replace("#/","") || "home");
+  const key = VIEWS[name] ? name : "home";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + key));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
