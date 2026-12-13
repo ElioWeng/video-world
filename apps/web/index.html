@@ -12,29 +12,27 @@
 <canvas id="particles" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
 
-<header class="topbar glass">
-  <a class="brand" href="#/home">
-    <img src="assets/icons/icon-play.svg" alt="" width="34" height="34">
-    <span>VIDEO&nbsp;WORLD</span>
+<header class="topbar2">
+  <a class="brand2" href="#/home">
+    <span class="logo-play"></span><span class="brand-name">Video World</span>
   </a>
-  <form id="topSearch" class="top-search" role="search">
-    <img src="assets/icons/icon-search.svg" alt="" width="22" height="22">
-    <input id="topSearchInput" type="search" placeholder="搜索视频…" autocomplete="off" aria-label="搜索视频">
-  </form>
-  <a class="top-action" href="#/profile" aria-label="个人中心">
-    <img src="assets/icons/icon-profile.svg" alt="" width="30" height="30">
-  </a>
+  <span style="flex:1"></span>
+  <a class="top-ico" href="#/search" aria-label="搜索"><img src="assets/icons/icon-search.svg" alt=""></a>
+  <a class="top-ico" href="#/profile" aria-label="会员"><span class="crown">♛</span></a>
+  <a class="top-ico" href="#/profile" aria-label="个人中心"><img src="assets/icons/icon-profile.svg" alt=""></a>
 </header>
 
 <main id="app" class="app" tabindex="-1"></main>
 
-<nav class="tabbar glass" aria-label="主导航">
-  <a href="#/home" data-route="home"><img src="assets/icons/icon-home.svg" alt=""><span>首页</span></a>
-  <a href="#/search" data-route="search"><img src="assets/icons/icon-search.svg" alt=""><span>搜索</span></a>
-  <a href="#/category" data-route="category"><img src="assets/icons/icon-category.svg" alt=""><span>分类</span></a>
-  <a href="#/playlist" data-route="playlist"><img src="assets/icons/icon-playlist.svg" alt=""><span>播放列表</span></a>
-  <a href="#/profile" data-route="profile"><img src="assets/icons/icon-profile.svg" alt=""><span>我的</span></a>
-</nav>
+<div class="mini-player" id="miniPlayer">
+  <div class="mini-cover"><span class="logo-play small"></span></div>
+  <div class="mini-meta"><b>Dream Beyond</b><small>Video World</small></div>
+  <button class="mini-btn" id="miniPrev" aria-label="上一条">⏮</button>
+  <button class="mini-btn big" id="miniPlay" aria-label="播放或暂停">⏸</button>
+  <button class="mini-btn" id="miniNext" aria-label="下一条">⏭</button>
+  <a class="mini-btn" href="#/player?id=dream-beyond&title=Dream%20Beyond" aria-label="打开播放器">
+    <img src="assets/icons/icon-volume.svg" alt=""></a>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

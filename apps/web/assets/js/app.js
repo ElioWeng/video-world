@@ -44,33 +44,33 @@
 
   const pages = {
     home() {
-      const hist = VWStore.history();
-      return `<section class="page">
-        <div class="hero-planet">
-          <h1>Explore<br><b>The Video World</b></h1>
-          <p>Discover · Play · Create</p>
-          <img class="chev" src="assets/icons/icon-category.svg" alt="">
+      const nav = [
+        ["home", "icon-home.svg", "首页"], ["search", "icon-search.svg", "搜索"],
+        ["category", "icon-category.svg", "分类"], ["playlist", "icon-playlist.svg", "播放列表"],
+        ["favorites", "icon-favorite.svg", "收藏"], ["history", "icon-history.svg", "历史"],
+      ];
+      const hot = [
+        ["scene-a", "星空少女", "动漫"], ["scene-b", "未来都市", "电影"],
+        ["scene-d", "樱花之树", "旅行"], ["scene-c", "落日海岸", "纪录片"],
+      ];
+      return `<section class="page home2">
+        <div class="hero2">
+          <div class="planet"></div><div class="ring r1"></div><div class="ring r2"></div>
+          <div class="mountain"></div>
+          <h1>Video World</h1>
+          <p>Explore the infinite video universe</p>
+          <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <h2 class="section-title">热门推荐</h2>
-        <a class="hot-main" href="#/player?id=hot-main&title=热门推荐">
-          <div class="scene scene-a"></div>
-          <span class="label">沉浸式精选<small>视频来源待接入 · 界面预览</small></span></a>
-        <div class="hot-row">
-          <a class="hot-sub" href="#/search?q=${encodeURIComponent("城市")}">
-            <div class="scene scene-b"></div><span class="label">城市夜色</span></a>
-          <a class="hot-sub" href="#/search?q=${encodeURIComponent("旅行")}">
-            <div class="scene scene-c"></div><span class="label">落日海岸</span></a>
+        <nav class="home-nav">${nav.map(([route, icon, label]) => `
+          <a href="#/${route}"><img src="assets/icons/${icon}" alt=""><span>${label}</span></a>`).join("")}
+        </nav>
+        <div class="hot-head"><h2>热门推荐</h2>
+          <a href="#/category">查看更多 ›</a></div>
+        <div class="hot-scroll">${hot.map(([scene, title, cat]) => `
+          <a class="hot-card" href="#/player?id=${encodeURIComponent(title)}&title=${encodeURIComponent(title)}">
+            <span class="scene ${scene}"></span><span class="play-tri"></span>
+            <span class="hot-label">${title}<small>${cat} · 待接入</small></span></a>`).join("")}
         </div>
-        <h2 class="section-title">分类探索</h2>
-        <div class="cat-tiles">
-          <a class="cat-tile glass c1" href="#/search?q=${encodeURIComponent("电影")}"><img src="assets/icons/icon-category.svg" alt=""><span>电影</span></a>
-          <a class="cat-tile glass c2" href="#/search?q=${encodeURIComponent("音乐")}"><img src="assets/icons/icon-volume.svg" alt=""><span>音乐</span></a>
-          <a class="cat-tile glass c3" href="#/search?q=${encodeURIComponent("动漫")}"><img src="assets/icons/icon-favorite.svg" alt=""><span>动漫</span></a>
-          <a class="cat-tile glass c4" href="#/search?q=${encodeURIComponent("游戏")}"><img src="assets/icons/icon-fullscreen.svg" alt=""><span>游戏</span></a>
-        </div>
-        <h2 class="section-title"><img src="assets/icons/icon-history.svg" alt="">继续观看</h2>
-        ${hist.length ? `<div class="list">${hist.slice(0, 5).map(v => videoRow(v)).join("")}</div>`
-          : empty("icon-history.svg", "还没有观看记录。播放器已就绪，视频来源接入后这里会显示续播进度。")}
       </section>`;
     },
     search(params) {
@@ -224,8 +224,8 @@
   }
 
   function bind(route, params) {
-    document.querySelectorAll(".tabbar a").forEach(a =>
-      a.classList.toggle("active", a.dataset.route === route));
+    document.querySelectorAll(".home-nav a").forEach(a =>
+      a.classList.toggle("active", a.getAttribute("href") === "#/" + route));
     const sf = document.getElementById("searchForm");
     if (sf) sf.addEventListener("submit", e => {
       e.preventDefault();
@@ -337,14 +337,18 @@
     window.scrollTo({ top: 0 });
   }
 
-  document.getElementById("topSearch").addEventListener("submit", e => {
-    e.preventDefault();
-    const q = document.getElementById("topSearchInput").value.trim();
-    location.hash = "#/search" + (q ? "?q=" + encodeURIComponent(q) : "");
-  });
   window.addEventListener("hashchange", render);
   applyUiPref();
   render();
+  const miniPlay = document.getElementById("miniPlay");
+  let miniPlaying = true;
+  miniPlay.addEventListener("click", () => {
+    miniPlaying = !miniPlaying;
+    miniPlay.textContent = miniPlaying ? "⏸" : "▶";
+    showToast(miniPlaying ? "Dream Beyond · 演示播放条，视频源待接入" : "已暂停");
+  });
+  document.getElementById("miniPrev").addEventListener("click", () => showToast("上一条 · 待接入"));
+  document.getElementById("miniNext").addEventListener("click", () => showToast("下一条 · 待接入"));
 
   /* Blue-purple particles */
   const canvas = document.getElementById("particles");
